@@ -1,7 +1,7 @@
 Welcome to the API page. Here will guide you through each API of posenet-similarity detailedly.
 
-## posenetSimilarity(pose1, pose2[, options])
-As the main and entry method of this package, it accepts 2 pose objects which were the predictive results from [tfjs PoseNet](https://github.com/tensorflow/tfjs-models/tree/master/posenet) and calculates the similarity or distance between them.
+## poseSimilarity(pose1, pose2[, options]): number
+As the main and entry method of this package, it accepts 2 pose objects which were the predictive results from [tfjs PoseNet](https://github.com/tensorflow/tfjs-models/tree/master/posenet) and returns a numeric value of the similarity or distance between them.
 ```js
 import { poseSimilarity } from 'posenet-similarity';
 
