@@ -22,18 +22,18 @@ Some optional features can be specified by the third parameter, options, and we 
 ```
 
 #### strategy: string | Function
-Without specifying a strategy, posenetSimilarity uses weightedDistance to calculate the distance between pose1 and pose2 in default, but you can still choose to use other build-in or your own algorithms by setting this strategy option.
+Without specifying a strategy, poseSimilarity uses weightedDistance to calculate the distance between pose1 and pose2 in default, but you can still choose to use other build-in or your own algorithms by setting this strategy option.
 
 It accepts string and Function types of inputs. When using string, strategy accepts **'weightedDistance'**, **'cosineDistance'** or **'cosineSimilarity'**.
 ```js
 // use weightedDistance
-const weightedDistance = posenetSimilarity(pose1, pose2, { strategy: 'weightedDistance' });
+const weightedDistance = poseSimilarity(pose1, pose2, { strategy: 'weightedDistance' });
 
 // use cosineDistance
-const cosineDistance = posenetSimilarity(pose1, pose2, { strategy: 'cosineDistance' });
+const cosineDistance = poseSimilarity(pose1, pose2, { strategy: 'cosineDistance' });
 
 // use cosineSimilarity
-const cosineSimilarity = posenetSimilarity(pose1, pose2, { strategy: 'cosineSimilarity' });
+const cosineSimilarity = poseSimilarity(pose1, pose2, { strategy: 'cosineSimilarity' });
 ```
 
 If none of above algorithms suit your needs, you can pass your own strategy function. poseSimilarity will normalize the poses before passing to your strategy function, so you only need to focus on how to compare the two poses.
@@ -42,7 +42,7 @@ function myStrategy(vectorPose1XY, vectorPose2XY, vectorPose1Scores) {
   // ...
 }
 
-const myCalculation = posenetSimilarity(pose1, pose2, { strategy: myStrategy });
+const myCalculation = poseSimilarity(pose1, pose2, { strategy: myStrategy });
 ```
 
 #### customWeight: Object
