@@ -75,7 +75,7 @@ vectorPoseScores = [s1, s2, ...]
 
 For the example pose data above, we will get vectors
 ```
-vectorPose1XY = [2, 0, 3, 4, 2, 0][2, 0][0, 0, 1, 1, 0, 0][]
+vectorPose1XY = [2, 0, 3, 4, 2, 0]
 vectorPose1Scores= [0.9, 0.9, 0.7]
 
 vectorPose2XY = [0, 3, 3, 3, 3, 0]
