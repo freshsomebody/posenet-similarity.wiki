@@ -75,7 +75,7 @@ vectorPoseScores = [s1, s2, ...]
 
 For the example pose data above, we will get vectors
 ```
-vectorPose1XY = [2, 0, 3, 4, 2, 0]
+vectorPose1XY = [2, 0, 3, 4, 2, 0][2, 0][0, 0, 1, 1, 0, 0][]
 vectorPose1Scores= [0.9, 0.9, 0.7]
 
 vectorPose2XY = [0, 3, 3, 3, 3, 0]
@@ -89,9 +89,9 @@ First we translate and scale the vectorPoseXY to make all the points within the 
 ```js
 vectorPoseXY = [x1 - x_min, y1 - y_min, x2 - x_min, y2 - y_min, ...]
 ```
-After subtractions, we divide each x and y by the current largest ones, x_max, y_max.
+After subtractions, we divide each x and y by the current largest value, xy_max, in the vector.
 ```js
-vectorPoseXY = [x1 / x_max, y1 / y_max, x2 / x_max, y2 / y_max, ...]
+vectorPoseXY = [x1 / xy_max, y1 / xy_max, x2 / xy_max, y2 / xy_max, ...]
 ```
 
 For the example pose data, we will get vectors after performing translation and scale.
@@ -106,7 +106,7 @@ After translation and scaling, we further L2 normalize the vectors where each po
 
 As the result, the example pose vectors will now be
 ```js
-vectorPose1XY = [0, 0, 0.23529, 0.94117, 0, 0]
+vectorPose1XY = [0, 0, 0.24253, 0.97014, 0, 0]
 
 vectorPose2XY = [0, 0.5, 0.5, 0.5, 0.5, 0]
 ```
@@ -117,7 +117,7 @@ After flattening and normalizing the pose data, we can now calculate the similar
 - cosineDistance
 - weightedDistance (default)
 
-If none of above strategies fit your needs, you can also pass yours to the strategy option of poseSimilarity method. Every strategy function will receive 2 normalized pose position vectors, **vectorPose1XY** and **vectorPose2XY**, and 1 score vector, **vectorPose1Scores**. Here, we will show you the formula of 3 native strategies.
+If none of above strategies fit your needs, you can also pass yours to the strategy option of poseSimilarity method. Every strategy function will receive 2 normalized pose position vectors, **vectorPose1XY** and **vectorPose2XY**, and 1 score vector, **vectorPose1Scores**. Here, we will show you the formulas of 3 native strategies.
 
 ### cosineSimilarity
 // insert image here
