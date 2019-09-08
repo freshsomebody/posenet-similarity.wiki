@@ -1,9 +1,9 @@
-This section will briefly walk through how posenet-similarity process the pose data and calculate the similarity/ distance. Feel free to skip it, if you won't customize your own strategy functions.
+This page will briefly walk through how posenet-similarity process the pose data and calculate the similarity/ distance. Feel free to skip it, if you won't customize your own strategy functions.
 
 Since this package were inspired from the [Move Mirror blog post](https://medium.com/tensorflow/move-mirror-an-ai-experiment-with-pose-estimation-in-the-browser-using-tensorflow-js-2f7b769f9b23), we will recommend you to take a look at it if you would like to know the background stories and some more detailed algorithm introductions.
 
 This section will use the following simplified pose data as an example.
-> **NOTE: A standard Posenet output contains 17 keypoints.**
+> **NOTE: A standard Posenet output contains 17 parts in keypoints.**
 ```js
 pose1 = {
   "score": 0.429,
@@ -18,8 +18,8 @@ pose1 = {
     },
     {
       "position": {
-        "x": 2,
-        "y": 2
+        "x": 3,
+        "y": 4
       },
       "part": "leftEye",
       "score": 0.9
@@ -75,7 +75,7 @@ vectorPoseScores = [s1, s2, ...]
 
 For the example pose data above, we will get vectors
 ```
-vectorPose1XY = [2, 0, 2, 2, 2, 0]
+vectorPose1XY = [2, 0, 3, 4, 2, 0]
 vectorPose1Scores= [0.9, 0.9, 0.7]
 
 vectorPose2XY = [0, 3, 3, 3, 3, 0]
@@ -96,7 +96,34 @@ vectorPoseXY = [x1 / x_max, y1 / y_max, x2 / x_max, y2 / y_max, ...]
 
 For the example pose data, we will get vectors after performing translation and scale.
 ```js
-vectorPose1XY = [1, 0, 1, 1, 1, 0]
+vectorPose1XY = [0, 0, 0.25, 1, 0, 0]
 
 vectorPose2XY = [0, 1, 1, 1, 1, 0]
 ```
+
+After translation and scaling, we further L2 normalize the vectors where each point will be
+// insert an image here
+
+As the result, the example pose vectors will now be
+```js
+vectorPose1XY = [0, 0, 0.23529, 0.94117, 0, 0]
+
+vectorPose2XY = [0, 0.5, 0.5, 0.5, 0.5, 0]
+```
+
+## Calculate the similarity/ distance
+After flattening and normalizing the pose data, we can now calculate the similarity/ distance between the 2 poses. posenet-similarity natively provides 3 strategies:
+- cosineSimilarity
+- cosineDistance
+- weightedDistance (default)
+
+If none of above strategies fit your needs, you can also pass yours to the strategy option of poseSimilarity method. Every strategy function will receive 2 normalized pose position vectors, **vectorPose1XY** and **vectorPose2XY**, and 1 score vector, **vectorPose1Scores**. Here, we will show you the formula of 3 native strategies.
+
+### cosineSimilarity
+// insert image here
+
+### cosineDistance
+// insert image here
+
+### weightedDistance
+// insert image here
