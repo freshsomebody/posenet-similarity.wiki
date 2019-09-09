@@ -5,7 +5,7 @@ Since this package were inspired from the [Move Mirror blog post](https://medium
 This section will use the following simplified pose data as an example.
 > **NOTE: A standard Posenet output contains 17 parts in keypoints.**
 ```js
-pose1 = {
+const pose1 = {
   "score": 0.429,
   "keypoints": [
     {
@@ -35,7 +35,7 @@ pose1 = {
   ]
 }
 
-pose2 = {
+const pose2 = {
   "score": 0.134,
   "keypoints": [
     {
@@ -103,7 +103,8 @@ vectorPose2XY = [0, 1, 1, 1, 1, 0]
 ```
 
 After translation and scaling, we further L2 normalize the vectors where each point will be
-// insert an image here
+
+<img src="https://github.com/freshsomebody/posenet-similarity/blob/master/docs/images/L2Normalization.jpg?raw=true" alt="L2 normalization formula" height="64" />
 
 As the result, the vectorPose1XY and vectorPose2XY of example poses will now be
 ```js
@@ -116,11 +117,19 @@ vectorPose2XY = [0, 0.5, 0.5, 0.5, 0.5, 0]
 After flattening and normalizing the pose data, we can now calculate the similarity/ distance between the 2 poses. posenet-similarity natively provides 3 strategies:
 - cosineSimilarity
 
+<img src="https://github.com/freshsomebody/posenet-similarity/blob/master/docs/images/cosineSimilarity.jpg?raw=true" alt="cosineSimilarity formula" height="60" />
+
 The cosineSimilarity of the example poses will be `0.6063`
+
 - cosineDistance
 
+<img src="https://github.com/freshsomebody/posenet-similarity/blob/master/docs/images/cosineDistance.jpg?raw=true" alt="cosineDistance formula" height="42" />
+
 The cosineDistance of the example poses will be `0.8873`
+
 - weightedDistance (default)
+
+<img src="https://github.com/freshsomebody/posenet-similarity/blob/master/docs/images/weightedDistance.jpg?raw=true" alt="weightedDistance formula" height="72" />
 
 The weightedDistance of the example poses will be `0.5819`
 
