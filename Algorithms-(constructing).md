@@ -66,12 +66,13 @@ pose2 = {
 }
 ```
 
-## Flatten the pose data
+## 1. Flatten the pose data
 For easier process the pose data, we will transform the position and score of the original pose data into vectors, vectorPoseXY and vectorPoseScores, respectively. The format of the two vectors will be:
 ```
 vectorPoseXY = [x1, y1, x2, y2, ...]
 vectorPoseScores = [s1, s2, ...]
 ```
+> vectorPoseScores will be changed according to the customWeight option.
 
 For the example pose data above, we will get vectors
 ```
@@ -82,7 +83,7 @@ vectorPose2XY = [0, 3, 3, 3, 3, 0]
 vectorPose2Scores= [0.002, 0.999, 0.998]
 ```
 
-## Normalize
+## 2. Normalize
 To eliminate the differences of sizes, we perform two steps.
 
 First we translate and scale the vectorPoseXY to make all the points within the 1 * 1 region. For the translation, we subtract each x and y from the smallest ones, x_min and y_min, of them.
@@ -104,26 +105,23 @@ vectorPose2XY = [0, 1, 1, 1, 1, 0]
 After translation and scaling, we further L2 normalize the vectors where each point will be
 // insert an image here
 
-As the result, the example pose vectors will now be
+As the result, the vectorPose1XY and vectorPose2XY of example poses will now be
 ```js
 vectorPose1XY = [0, 0, 0.24253, 0.97014, 0, 0]
 
 vectorPose2XY = [0, 0.5, 0.5, 0.5, 0.5, 0]
 ```
 
-## Calculate the similarity/ distance
+## 3. Calculate the similarity/ distance
 After flattening and normalizing the pose data, we can now calculate the similarity/ distance between the 2 poses. posenet-similarity natively provides 3 strategies:
 - cosineSimilarity
+
+The cosineSimilarity of the example poses will be `0.6063`
 - cosineDistance
+
+The cosineDistance of the example poses will be `0.8873`
 - weightedDistance (default)
 
-If none of above strategies fit your needs, you can also pass yours to the strategy option of poseSimilarity method. Every strategy function will receive 2 normalized pose position vectors, **vectorPose1XY** and **vectorPose2XY**, and 1 score vector, **vectorPose1Scores**. Here, we will show you the formulas of 3 native strategies.
+The weightedDistance of the example poses will be `0.5819`
 
-### cosineSimilarity
-// insert image here
-
-### cosineDistance
-// insert image here
-
-### weightedDistance
-// insert image here
+If none of above strategies fit your needs, you can also pass yours to the strategy option of poseSimilarity method. Every strategy function will receive 2 normalized pose position vectors, **vectorPose1XY** and **vectorPose2XY**, from step 2 and 1 score vector, **vectorPose1Scores**, from step 1.
