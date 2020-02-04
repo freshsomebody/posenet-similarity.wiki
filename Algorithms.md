@@ -70,17 +70,19 @@ const pose2 = {
 For easier process the pose data, we will transform the position and score of the original pose data into vectors, vectorPoseXY and vectorPoseScores, respectively. The format of the two vectors will be:
 ```
 vectorPoseXY = [x1, y1, x2, y2, ...]
-vectorPoseScores = [s1, s2, ...]
+vectorPoseScores = [s1, s2, ..., sumOfScores]
 ```
 > vectorPoseScores will be changed according to the customWeight option.
+
+> **Note:** The last value of is the sum of all scores
 
 For the example pose data above, we will get vectors
 ```
 vectorPose1XY = [2, 0, 3, 4, 2, 0]
-vectorPose1Scores= [0.9, 0.9, 0.7]
+vectorPose1Scores= [0.9, 0.9, 0.7, 2.5]
 
 vectorPose2XY = [0, 3, 3, 3, 3, 0]
-vectorPose2Scores= [0.002, 0.999, 0.998]
+vectorPose2Scores= [0.002, 0.999, 0.998, 1.999]
 ```
 
 ## 2. Normalize
